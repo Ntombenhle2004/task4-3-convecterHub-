@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Converter Hub</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <main class="container">
+    <h1>Converter Hub</h1>
+    <p>A collection of useful conversion tools.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="file">File Transfer</button>
+      <button class="tab" data-tab="temperature">Temperature</button>
+      <button class="tab" data-tab="scientific">Scientific</button>
+      <button class="tab" data-tab="metric">Metric</button>
+    </div>
+
+    <section id="file" class="tab-content active">
+      <h2>File Transfer Time Calculator</h2>
+      <label>File Size:
+        <input type="number" id="fileSize" />
+        <select id="fileUnit">
+          <option value="GB">Gigabytes (GB)</option>
+          <option value="MB">Megabytes (MB)</option>
+        </select>
+      </label>
+      <label>Internet Speed:
+        <input type="number" id="internetSpeed" />
+        <select id="speedUnit">
+          <option value="Mbps">Megabits/sec (Mbps)</option>
+        </select>
+      </label>
+      <button onclick="calculateTransferTime()">Calculate</button>
+      <p id="fileResult"></p>
+    </section>
+
+    <!-- Repeat similar sections for the other 3 tabs -->
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

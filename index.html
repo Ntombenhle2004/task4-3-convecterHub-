@@ -1,45 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Converter Hub</title>
-  <link rel="stylesheet" href="style.css"/>
+  <meta charset="UTF-8">
+  <title>File Transfer Calculator</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Converter Hub</h1>
-    <p>A collection of useful conversion tools.</p>
+  <header>
+  </header>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="file">File Transfer</button>
-      <button class="tab" data-tab="temperature">Temperature</button>
-      <button class="tab" data-tab="scientific">Scientific</button>
-      <button class="tab" data-tab="metric">Metric</button>
+  <main>
+    <div id="head">
+     <h2>Converter Hub</h2>
+     <p>A collection of useful conversion tools.</p>
     </div>
+    <div id="mylinks">
+      <button><a href="index.html">File Transfer</a></button>
+      <button><a href="temperature.html">Temperature</a></button>
+      <button><a href="scientific.html">Scientific</a></button>
+      <button><a href="metric.html">Metric</a></button>
+    </div>
+    <section>
+      <h3>File Transfer Time Calculator</h3>
+      <label for="fileSize">File Size</label>
+      <div id= "mySection">
+      <input type="number" id="fileSize" placeholder="Enter a number">
+      <select id="file" name="filetransfer">
+        <option value="gigabytes">Gigabyes (GB)</option>
+         <option value="megabytes">Megabytes (MB)</option>
+        <option value="kilobytes">Kilobytes (KB)</option>
+      </select>
+      </div>
 
-    <section id="file" class="tab-content active">
-      <h2>File Transfer Time Calculator</h2>
-      <label>File Size:
-        <input type="number" id="fileSize" />
-        <select id="fileUnit">
-          <option value="GB">Gigabytes (GB)</option>
-          <option value="MB">Megabytes (MB)</option>
-        </select>
-      </label>
-      <label>Internet Speed:
-        <input type="number" id="internetSpeed" />
-        <select id="speedUnit">
-          <option value="Mbps">Megabits/sec (Mbps)</option>
-        </select>
-      </label>
-      <button onclick="calculateTransferTime()">Calculate</button>
-      <p id="fileResult"></p>
+       <label for="InternetSpeed">Internet Speed</label>
+       <div id="mySection">
+      <input type="number" id="internetspeed" placeholder="Enter a number">
+      <select id="file" name="internetspeed">
+        <option value="gigabites">Gigabits/sec (GBps)</option>
+         <option value="megabites">Megabits/sec (MBps)</option>
+        <option value="kilobites">Kilobits/sec (KBps)</option>
+      </select>
+      </div>
     </section>
 
-    <!-- Repeat similar sections for the other 3 tabs -->
-
+    <div id="mybutton">
+    <button onclick="calculateTransferTime()">Calculate</button>
+    </div>
+   
+    <div id="Result">
+    <p id="transferResult">Estimated Time: </p>
+    </div>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
+

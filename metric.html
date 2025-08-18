@@ -1,1 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Metric Prefix Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    
+  </header>
+
+  <main>
+    <div id="head">
+    <h2>Converter Hub</h2>
+    <p>A collection of useful conversion tools.</p>
+    </div>
+    <div id="mylinks">
+      <button><a href="index.html">File Transfer</a></button>
+      <button><a href="temperature.html">Temperature</a></button>
+      <button><a href="scientific.html">Scientific</a></button>
+      <button><a href="metric.html">Metric</a></button>
+    </div>
+    <section>
+        <h3>Metric Prefix Convecter</h3>
+      <label for="metricValue">Value</label>
+       <div id="MySection">
+      <input type="number" id="metricValue" placeholder="Enter value">
+      </div>
+       
+      
+      
+      <label for="from">From</label>
+      <div id= "mySection">
+       <select id="fromMetric">
+        <option value="Base">Base Unit</option>
+        <option value="kilo">Kilo (k)</option>
+        <option value="mega">Mega (M)</option>
+        <option value="giga">Giga (G)</option>
+        <option value="milli">milli (m)</option>
+        <option value="micro">micro (l&micro;)</option>
+      </select>
+      </div>
+
+      
+    <label for="to">To</label> 
+    <div id= "mySection">
+      <select id="toMetric">
+        <option value="Base2">Base Unit</option>
+        <option value="kilo2">Kilo (k)</option>
+        <option value="mega2">Mega (M)</option>
+        <option value="giga2">Giga (G)</option>
+        <option value="milli2">milli (m)</option>
+        <option value="micro2">micro (l&micro;)</option>
+        </select>
+      </div>
+     </div>
+    </section>
+   
+<div id="mybutton">
+    <button onclick="convertMetric()">Convert</button>
+</div>
+
+    <div id="Result">
+    <p id="metricResult">Converted Value:</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
 

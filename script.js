@@ -1,85 +1,59 @@
-// Tab switching
-document.querySelectorAll(".tab").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document
-      .querySelectorAll(".tab")
-      .forEach((b) => b.classList.remove("active"));
-    document
-      .querySelectorAll(".tab-content")
-      .forEach((sec) => sec.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.tab).classList.add("active");
-  });
-});
+// File Transfer
+function calculateTransferTime(){
+  let s=+fileSize.value, sp=+internetspeed.value;
+  if(!s||!sp||s<=0||sp<=0) 
+    return transferResult.textContent="Please enter valid positive numbers";
 
-// File Transfer Calculator
-function calculateFileTransfer() {
-  const fileSize = parseFloat(document.getElementById("fileSize").value);
-  const fileUnit = document.getElementById("fileUnit").value;
-  const speed = parseFloat(document.getElementById("speed").value);
-  const speedUnit = document.getElementById("speedUnit").value;
+  let su={gigabytes:1e9,megabytes:1e6,kilobytes:1e3},
+      vu={gigabites:1e9,megabites:1e6,kilobites:1e3};
 
-  if (isNaN(fileSize) || isNaN(speed)) {
-    document.getElementById("fileResult").textContent =
-      "Please enter valid numbers.";
-    return;
-  }
+  let t=s*su[document.querySelector("[name=filetransfer]").value]/(sp*vu[document.querySelector("[name=internetspeed]").value]/8);
 
-  let sizeMB = fileUnit === "GB" ? fileSize * 1024 : fileSize;
-  let speedMBps = speedUnit === "Mbps" ? speed / 8 : speed;
-
-  const timeSeconds = sizeMB / speedMBps;
-  const hours = Math.floor(timeSeconds / 3600);
-  const minutes = Math.floor((timeSeconds % 3600) / 60);
-  const seconds = Math.floor(timeSeconds % 60);
-
-  document.getElementById(
-    "fileResult"
-  ).textContent = `Estimated Time: ${hours}h ${minutes}m ${seconds}s`;
+  transferResult.textContent=`Estimated Time: ${Math.floor(t/3600)}h ${Math.floor(t%3600/60)}m ${Math.floor(t%60)}s`;
 }
 
-// Temperature Converter
+
+// Temperature
 function convertTemperature() {
-  const temp = parseFloat(document.getElementById("tempInput").value);
+  const value = parseFloat(document.getElementById("tempInput").value);
   const unit = document.getElementById("tempUnit").value;
 
-  if (isNaN(temp)) {
-    document.getElementById("tempResult").textContent =
-      "Please enter a temperature.";
+  if (isNaN(value)) {
+    document.getElementById("tempResult").textContent = "Please enter a valid number.";
     return;
   }
 
-  let result =
-    unit === "C"
-      ? (temp * 9) / 5 + 32 + "°F"
-      : (((temp - 32) * 5) / 9).toFixed(2) + "°C";
-  document.getElementById("tempResult").textContent = `Converted: ${result}`;
+  let result;
+  if (unit === "C") {
+    result = (value * 9/5) + 32;
+    document.getElementById("tempResult").textContent = `Converted Value: ${result.toFixed(2)} °F`;
+  } else {
+    result = (value - 32) * 5/9;
+    document.getElementById("tempResult").textContent = `Converted Value: ${result.toFixed(2)} °C`;
+  }
 }
 
-// Scientific Notation Converter
+// Scientific Notation
 function convertToScientific() {
-  const number = parseFloat(document.getElementById("sciInput").value);
-  if (isNaN(number)) {
-    document.getElementById("sciResult").textContent = "Enter a valid number.";
-    return;
-  }
-  document.getElementById(
-    "sciResult"
-  ).textContent = `Scientific Notation: ${number.toExponential()}`;
-}
-
-// Metric Prefix Converter
-function convertMetric() {
-  const value = parseFloat(document.getElementById("metricValue").value);
-  const from = parseFloat(document.getElementById("fromMetric").value);
-  const to = parseFloat(document.getElementById("toMetric").value);
+  const value = parseFloat(document.getElementById("sciInput").value);
 
   if (isNaN(value)) {
-    document.getElementById("metricResult").textContent =
-      "Enter a valid value.";
+    document.getElementById("sciResult").textContent = "Please enter a valid number.";
     return;
   }
 
-  const result = (value * from) / to;
-  document.getElementById("metricResult").textContent = `Converted: ${result}`;
+  document.getElementById("sciResult").textContent =
+    `Scientific Notation: ${value.toExponential(2)}`;
+}
+
+// Metric Prefix
+function convertMetric(){
+  let v=+metricValue.value;
+  if(!v||v<=0) return metricResult.textContent="Please enter a valid number";
+
+  let e={Base:0,kilo:3,mega:6,giga:9,milli:-3,micro:-6,
+         Base2:0,kilo2:3,mega2:6,giga2:9,milli2:-3,micro2:-6};
+
+  let r=v*Math.pow(10,e[fromMetric.value]-e[toMetric.value]);
+  metricResult.textContent="Converted Value: "+r;
 }

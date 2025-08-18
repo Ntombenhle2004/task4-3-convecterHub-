@@ -1,47 +1,109 @@
-body {
-  font-family: Arial, sans-serif;
-  background: #f0f0f0;
-  margin: 0;
+
+*{
   padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body, html {
+  height: 100vh;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f8;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  
 }
 
-.container {
-  background: white;
-  padding: 2rem;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  width: 90%;
-  max-width: 500px;
+main{
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 60%;
+  padding: 3rem;
+  
+}
+#head{
   text-align: center;
 }
 
-.tabs {
+#mylinks{
   display: flex;
-  justify-content: space-around;
-  margin-bottom: 1rem;
-}
+  flex-direction: row;
 
-.tab {
-  padding: 10px;
-  cursor: pointer;
-  background: #ddd;
+}
+#mylinks a{
+ text-decoration: none;
+ color: black;
+}
+#mylinks a:hover{
+  color:white
+}
+#mylinks button{
+  background-color: #E0DECD;
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 0.8rem;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+#mylinks button:hover {
+  background: #4338ca;
+}
+#mySection{
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+#MySection input{
+  width: 100%;
+}
+input, select {
+  width: 50%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
 }
 
-.tab.active {
-  background: #4a3aff;
-  color: white;
-}
-
-.tab-content {
-  display: none;
-}
-
-.tab-content.active {
+label {
   display: block;
+  margin-top: 1rem;
+  text-align: left;
 }
+select{
+  background-color: #E0DECD ;
+}
+p {
+  font-size: 0.9rem;
+  color: #666;
+}
+h3{
+  margin-top: 1rem;
+}
+/* #Result{
+  width: 100%;
+  height: 20vh ;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  background: #EFF1F3;
+} */
+
+#mybutton button {
+  margin-top: 1.2rem;
+  width: 100%;
+  padding: 0.8rem;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+
+
+
+

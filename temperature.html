@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    
+  </header>
+
+  <main>
+    <div id="head">
+    <h2>Converter Hub</h2>
+    <p>A collection of useful conversion tools.</p>
+    </div>
+    <div id="mylinks">
+      <button><a href="index.html">File Transfer</a></button>
+      <button><a href="temperature.html">Temperature</a></button>
+      <button><a href="scientific.html">Scientific</a></button>
+      <button><a href="metric.html">Metric</a></button>
+    </div>
+
+
+    <section>
+     <h3>Temperature Convecter</h3>
+      <label for="tempInput">Value to convect</label>
+      <div id= "mySection">
+      <input type="number" id="tempInput" placeholder="Enter temperature">
+
+      <select id="tempUnit">
+        <option value="C">Celsius (&deg;C)</option>
+        <option value="F">Fahrenheit (&deg;F)</option>
+      </select>
+      </div>
+    </section>
+<div id="mybutton">
+    <button onclick="convertTemperature()">Convert</button>
+    </div>
+ <div id="Result">
+    <p id="tempResult">Converted Value:</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
